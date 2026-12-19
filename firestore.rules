@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // L'administratrice est reconnue par l'identifiant (UID) de son compte connecté.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'YSgSFNzAMRdqpmi4pgxCiOAXAt53';
+    }
+
+    match /produits/{produitId} {
+      // Tout le monde peut lire le catalogue.
+      allow read: if true;
+
+      // Seule l'administratrice peut créer ou supprimer un produit.
+      allow create, delete: if isAdmin();
+
+      // L'administratrice modifie tout ; un visiteur peut seulement
+      // diminuer le champ « stock », sans jamais passer sous zéro.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0
+        && request.resource.data.stock < resource.data.stock
+      );
+    }
+
+    match /commandes/{commandeId} {
+      // Un visiteur ne peut que créer une commande « En attente », avec les
+      // champs prévus ; l'administratrice peut aussi en créer (démonstration).
+      allow create: if isAdmin() || (
+        request.resource.data.statut == 'En attente'
+        && commandeId == request.resource.data.numero
+        && request.resource.data.keys().hasOnly(['numero','date','client','ville','adresse','hotel','articles','total','paiement','statut','fragile'])
+        && request.resource.data.keys().hasAll(['numero','date','client','ville','adresse','articles','total','paiement','statut','fragile'])
+        && request.resource.data.total is number
+        && request.resource.data.articles is list
+        && request.resource.data.articles.size() > 0
+        && request.resource.data.articles.size() <= 20
+      );
+
+      // Lecture, modification et suppression : administratrice uniquement.
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Tout le reste est refusé.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
