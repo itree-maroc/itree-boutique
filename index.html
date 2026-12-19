@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITREE – Artisanat marocain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== Palette « Olive et lin » ===== */
+:root{--bg:#F5F3EC;--card:#FFFFFF;--olive:#5B6B3A;--olive-d:#4A5830;--sage:#A8B58A;--sage-l:#E9ECDD;--caramel:#C08552;--caramel-d:#9A6237;
+--text:#2E2A22;--muted:#6E6A5E;--line:#E2DED0;--foot:#2F3820;--danger:#9b3a2a;
+--serif:'Newsreader',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--ar:'Noto Naskh Arabic',serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.2vw,3.6rem)}h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}h3{font-size:1.1rem}
+a{color:var(--olive)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}.pg{padding-top:32px;padding-bottom:72px}
+.muted{color:var(--muted)}.small{font-size:.86rem}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* Bandeau + en-tête */
+.top{background:var(--sage-l);color:var(--olive-d);text-align:center;font-size:.82rem;padding:7px 12px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;color:var(--olive)}
+.logo svg{height:40px;width:auto}.logo span{font:500 1.35rem var(--serif);letter-spacing:.32em}
+nav{display:flex;gap:2px;align-items:center}
+nav button{background:none;border:0;padding:8px 13px;border-radius:99px;cursor:pointer;color:var(--text);font-weight:500;font-size:.95rem}
+nav button:hover{background:var(--sage-l)}nav button.on{color:var(--olive);background:var(--sage-l)}
+.cartbtn{display:inline-flex;align-items:center}.ci{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn b{background:var(--olive);color:#fff;border-radius:99px;padding:0 7px;font-size:.76rem;margin-left:5px}
+/* Boutons */
+.btn{display:inline-block;background:var(--olive);color:#fff;border:1px solid var(--olive);border-radius:99px;padding:11px 26px;cursor:pointer;font-weight:500;text-decoration:none;text-align:center}
+.btn:hover{background:var(--olive-d);border-color:var(--olive-d)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--olive)}.btn.ghost:hover{background:var(--sage-l)}
+.btn.sm{padding:8px 16px;font-size:.9rem}.btn.full{width:100%}
+.link{background:none;border:0;color:var(--olive);cursor:pointer;text-decoration:underline;padding:0}
+/* Photos en arc */
+.ph{position:relative;background:var(--sage-l);overflow:hidden;aspect-ratio:4/5;width:100%;border-radius:999px 999px 14px 14px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.r34{aspect-ratio:3/4}.ph.sm{width:64px;flex:none}
+/* Accueil */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:48px 20px 56px}
+.hero .ph{max-width:430px;margin-left:auto}
+.ar{font:500 clamp(2.6rem,7vw,4.4rem)/1.5 var(--ar);color:var(--caramel)}
+.tr{font:italic 400 1.15rem var(--serif);color:var(--muted);margin-bottom:18px}
+.hero p.lead{max-width:460px;margin-bottom:26px;color:var(--muted)}
+.band{background:var(--sage-l)}.sec{padding:60px 0}
+.guar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 20px}
+.guar div{display:flex;gap:12px;align-items:center;font-weight:500;font-size:.92rem;line-height:1.35}
+.guar svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cat{background:none;border:0;cursor:pointer;text-align:center;padding:0}.cat h3{margin-top:14px;font-size:1.25rem}.cat:hover h3{color:var(--olive)}
+.dem{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}.dem .ph{max-width:380px}
+.dem ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:18px}
+.dem li{padding-left:18px;border-left:2px solid var(--sage)}.dem li b{display:block;font:500 1.1rem var(--serif)}
+/* Cartes produits */
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card .ph{cursor:pointer;margin-bottom:6px}.card h3{font-size:1.05rem;line-height:1.25}
+.cat-l{font-size:.8rem;color:var(--muted)}.price{font-weight:600}
+.badge{display:inline-block;font-size:.76rem;border-radius:99px;padding:1px 11px;background:var(--sage-l);color:var(--olive-d)}
+.badge.low{background:#F6EADD;color:var(--caramel-d)}.badge.out{background:#ECEAE2;color:var(--muted)}.badge.fr{background:#F6EADD;color:var(--caramel-d)}
+.sp{margin-top:auto;padding-top:6px}
+/* Boutique */
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex:none}
+.chip.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.ctrl input{flex:1 1 220px;width:auto}.ctrl select{width:auto}
+/* Fiche produit */
+.crumb{font-size:.86rem;color:var(--muted);margin-bottom:22px;display:flex;gap:6px;flex-wrap:wrap}.crumb .link{text-decoration:none}
+.prod{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:56px;align-items:start}
+table{border-collapse:collapse;width:100%;margin:20px 0}td{padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}td:first-child{color:var(--muted);width:38%}
+.frag{background:#F6EADD;border-left:3px solid var(--caramel);padding:12px 16px;border-radius:8px;font-size:.92rem;margin-bottom:20px}.frag b{color:var(--caramel-d)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.qty button{background:none;border:0;width:36px;height:38px;cursor:pointer;font-size:1.15rem}.qty span{min-width:26px;text-align:center}
+/* Panier / commande */
+.steps{display:flex;gap:10px;list-style:none;padding:0;margin:0 0 28px;font-size:.92rem;color:var(--muted);flex-wrap:wrap}
+.steps li+li::before{content:"›";margin-right:10px}.steps .on{color:var(--olive);font-weight:600}.steps .done{color:var(--olive)}
+.two{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.line:first-child{padding-top:0}
+.sum div{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.93rem}
+.total{display:flex;justify-content:space-between;font:500 1.35rem var(--serif);padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+form label{display:block;font-size:.88rem;font-weight:500;margin:14px 0 4px}
+.f2{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}
+.err{color:var(--danger);font-size:.82rem;min-height:1em}
+.radio{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px;cursor:pointer;font-weight:400}
+.radio input{width:auto;margin-top:5px;accent-color:var(--olive)}
+.ok{text-align:center;max-width:580px;margin:10px auto}.num{font:500 2rem var(--serif);color:var(--olive)}
+.next{text-align:left;background:var(--sage-l);border-radius:12px;padding:16px 18px;margin:20px 0}
+/* Espace Gérant */
+.notice{border:1px dashed var(--sage);border-radius:10px;padding:10px 14px;background:var(--card);font-size:.88rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin:20px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 16px;cursor:pointer;font-weight:500;color:var(--muted);white-space:nowrap}
+.tabs button.on{color:var(--olive);border-color:var(--olive)}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:500 1.7rem var(--serif)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.ord .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.ord select{width:auto}
+.st{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.st>div:first-child{flex:1}.st.low{border-color:var(--caramel);background:#FBF4EC}.st.out{border-color:var(--danger);background:#F8ECE8}
+.bar2{height:6px;background:var(--sage-l);border-radius:9px;overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:var(--olive)}
+.low .bar2 i{background:var(--caramel)}.out .bar2 i{background:var(--danger)}
+.alert{color:var(--caramel-d);font-weight:600;font-size:.82rem}.out .alert{color:var(--danger)}
+footer{background:var(--foot);color:var(--bg);padding:44px 0 34px;text-align:center}
+footer .ar{font-size:2rem;color:var(--bg)}footer p{opacity:.9}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--foot);color:var(--bg);padding:10px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){.hero,.dem,.prod,.two,.cols{grid-template-columns:1fr;gap:28px}.hero .ph,.dem .ph{margin:0 auto}.guar{grid-template-columns:1fr 1fr}.cats{gap:12px}.cat h3{font-size:1rem}}
+@media(max-width:640px){
+ .top{font-size:.72rem}.logo span{font-size:1.05rem;letter-spacing:.25em}.logo svg{height:32px}.bar{min-height:58px}
+ nav{gap:0;min-width:0}nav button{padding:7px 8px;font-size:.86rem}.hm{display:none}#n-home,.cw{display:none}.ci{display:block}.cartbtn b{margin-left:3px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:8px;border-radius:14px}.card h3{font-size:.92rem}
+ .card .btn{padding:8px 10px;font-size:.86rem}.f2{grid-template-columns:1fr}.hero{padding-top:28px}.sec{padding:40px 0}.panel{padding:16px}}
+@media(max-width:360px){.wrap{padding:0 12px}.logo{gap:6px}.logo svg{height:28px}.logo span{font-size:.95rem;letter-spacing:.14em}nav button{padding:7px 6px;font-size:.82rem}}
+.login{max-width:420px;margin:0 auto}.who{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.stk{display:flex;gap:6px;align-items:center}.stk input{width:76px;padding:7px 8px}
+@media(max-width:640px){.st{flex-wrap:wrap}.stk{width:100%}.stk input{flex:1}}
+</style>
+</head>
+<body>
+<div class="top">Livraison partout au Maroc · Paiement à la livraison · Emballage renforcé pour la céramique</div>
+<header><div class="wrap bar">
+  <button class="logo" data-go="home" aria-label="ITREE – Accueil">
+    <!-- Logo : le « I » d'ITREE est le tronc, trois fines branches = les trois catégories -->
+    <svg viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+      <path d="M22 50V18M22 34C22 28 14 26 9 18M22 28C22 20 22 14 22 6M22 34C22 28 30 26 35 18" stroke-width="1.6"/>
+      <path d="M15 50h14M16 52h12" stroke-width="3.2"/>
+      <circle cx="9" cy="17" r="1.6" fill="currentColor" stroke="none"/><circle cx="22" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="35" cy="17" r="1.6" fill="currentColor" stroke="none"/>
+    </svg><span>ITREE</span>
+  </button>
+  <nav>
+    <button data-go="home" id="n-home">Accueil</button>
+    <button data-go="shop" id="n-shop">Boutique</button>
+    <button data-go="admin" id="n-admin"><span class="hm">Espace </span>Gérant</button>
+    <button data-go="cart" class="cartbtn" id="n-cart" aria-label="Panier"><span class="cw">Panier</span><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg><b id="cnt">0</b></button>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <p class="ar" lang="ar" dir="rtl">من يدينا، لقلوبكم</p>
+  <p style="font:italic 1.05rem var(--serif);margin-bottom:14px">De nos mains, à vos cœurs</p>
+  <p class="small">ITREE · Artisanat marocain · Livraison partout au Maroc</p>
+  <p class="small" style="opacity:.65;margin-top:18px;font-size:.78rem">Projet académique — Master Entrepreneuriat &amp; E-Commerce, FSJES Tétouan · Photos : Pexels</p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getFirestore,collection,doc,onSnapshot,runTransaction,writeBatch,updateDoc,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+/* ===== Configuration Firebase (identifiants publics du projet ; la sécurité repose sur les règles Firestore) ===== */
+const firebaseConfig={apiKey:"AIzaSyB5S5KlmXZaGGHSk2m-RFtJD6sXJc5jBn0",authDomain:"itree-boutique.firebaseapp.com",projectId:"itree-boutique",
+ storageBucket:"itree-boutique.firebasestorage.app",messagingSenderId:"56418886278",appId:"1:56418886278:web:0381a38b9ec8797669a707"};
+const fbApp=initializeApp(firebaseConfig),db=getFirestore(fbApp),auth=getAuth(fbApp);
+const ADMIN_UID='YSgSFNzAMRdqpmi4pgxCiOAXAt53'; /* identifiant (UID) du compte administrateur : non secret, la vraie protection est dans les règles Firestore */
+
+/* ===== Photos : remplacez n'importe quelle valeur par votre propre fichier, ex. 'images/tajine.jpg' ===== */
+const PX=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const HERO_PHOTO=PX(34529131),DEMARCHE_PHOTO=PX(6634551);
+
+/* ===== Catégories et produits de départ (importés dans Firestore depuis l'Espace Gérant) ===== */
+const CATS={ceramique:{n:'Céramique & poterie',photo:PX(35509025),t:'Terre cuite et émail, façonnés et peints à la main.'},
+ vannerie:{n:'Vannerie & fibres naturelles',photo:PX(40046234),t:'Osier et palmier doum, tressés avec patience.'},
+ textile:{n:'Textile & créations',photo:PX(14553403),t:'Broderie, tissage et laine pour la maison.'}};
+const SEED=[
+ {id:'tajine',cat:'ceramique',name:'Tajine décoratif en terre cuite peinte',price:220,stock:4,photo:PX(35201199),mat:'Terre cuite peinte',dim:'',d:'Tajine en terre cuite peint à la main, pour la table ou l’étagère.'},
+ {id:'bol',cat:'ceramique',name:'Bol en céramique émaillée Ø 15 cm',price:90,stock:20,photo:PX(30666326),mat:'Céramique émaillée',dim:'Ø 15 cm',d:'Bol émaillé de 15 cm de diamètre, pour le petit-déjeuner ou la soupe.'},
+ {id:'vase',cat:'ceramique',name:'Vase en terre cuite',price:180,stock:6,photo:PX(7572727),mat:'Terre cuite',dim:'',d:'Vase en terre cuite au galbe simple, pour fleurs séchées ou branches.'},
+ {id:'panier',cat:'vannerie',name:'Panier en osier tressé à anses',price:160,stock:12,photo:PX(31390663),mat:'Osier tressé',dim:'',d:'Panier en osier tressé à deux anses, pour le marché ou le rangement.'},
+ {id:'couffin',cat:'vannerie',name:'Couffin en palmier doum',price:130,stock:3,photo:PX(8356229),mat:'Palmier doum',dim:'',d:'Couffin traditionnel en palmier doum, léger et solide.'},
+ {id:'sets',cat:'vannerie',name:'Set de 4 sets de table en doum',price:120,stock:15,photo:PX(14320923),mat:'Palmier doum',dim:'',d:'Quatre sets de table en doum tressé.'},
+ {id:'coussin',cat:'textile',name:'Coussin brodé main 40×40 cm',price:250,stock:8,photo:PX(11363644),mat:'Textile, broderie main',dim:'40×40 cm',d:'Coussin de 40×40 cm, broderie réalisée à la main.'},
+ {id:'fouta',cat:'textile',name:'Fouta en coton tissé',price:110,stock:25,photo:PX(30982315),mat:'Coton tissé',dim:'',d:'Fouta en coton tissé, pour le hammam, la plage ou en plaid léger.'},
+ {id:'plaid',cat:'textile',name:'Plaid tissé en laine',price:650,stock:2,photo:PX(14641420),mat:'Laine tissée',dim:'',d:'Plaid en laine tissé, chaud et épais.'}];
+const FEATURED=['tajine','panier','coussin','fouta'];
+const STATUS=['En attente','Confirmée','Expédiée','Livrée','Annulée','Impayée','Retour (casse)'];
+const PAY={cod:'Paiement à la livraison (Maroc)',vir:'Virement bancaire'};
+const LOW=5;
+/* Correspondance produit (application) <-> document Firestore « produits » */
+const toDoc=p=>({id:p.id,nom:p.name,categorie:p.cat,prix:p.price,stock:p.stock,photo:p.photo,matiere:p.mat,dimensions:p.dim,description:p.d});
+const fromDoc=(id,x)=>({id,cat:x.categorie,name:x.nom,price:x.prix,stock:x.stock,photo:x.photo,mat:x.matiere,dim:x.dimensions,d:x.description});
+
+/* ===== État ===== */
+const mem={};
+const DB={get(k,d){try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d},
+ set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* Seul le panier reste dans le navigateur ; on supprime les anciennes données locales de commandes et de stock */
+try{localStorage.removeItem('itree_orders');localStorage.removeItem('itree_stock')}catch(e){}
+let cart=DB.get('itree_cart',{}),P=[],loaded=false,loadErr=null,loading=false,orders=[],ordersErr=null,user=null,authReady=false,unsubO=null,lastOrder=null;
+const saveCart=()=>DB.set('itree_cart',cart);
+const stockOf=id=>byId(id)?.stock??0;
+
+/* ===== Utilitaires ===== */
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mad=n=>n.toLocaleString('fr-FR')+' MAD';
+const byId=id=>P.find(p=>p.id===id);
+const catName=c=>CATS[c]?.n||'';
+const W=h=>app.innerHTML=`<div class="wrap pg">${h}</div>`;
+const isAdmin=()=>!!(user&&user.uid===ADMIN_UID);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+const ph=(src,alt,o={})=>`<div class="ph ${o.cls||''}"><img src="${esc(src)}" alt="${esc(alt)}" ${o.eager?'':'loading="lazy"'} onerror="this.remove()"></div>`;
+const cartCount=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const cartTotal=()=>Object.entries(cart).reduce((a,[id,q])=>a+(byId(id)?.price||0)*q,0);
+const stBadge=s=>s===0?'<span class="badge out">Épuisé</span>':s<LOW?`<span class="badge low">Plus que ${s}</span>`:'<span class="badge">En stock</span>';
+const fbErr=e=>{const c=e?.code||'';return c==='stock'?`Stock insuffisant pour « ${e.name} » : il n’en reste que ${e.left}.`:c==='absent'?`« ${e.name} » n’est plus disponible.`
+ :/permission/.test(c)?'Action refusée. Vérifiez votre connexion et les règles de sécurité Firestore.':/unavailable|network/.test(c+(e?.message||''))?'Connexion impossible. Réessayez dans un instant.':'Une erreur est survenue. Réessayez.'};
+const authErr=c=>({'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.',
+ 'auth/invalid-email':'Adresse e-mail invalide.','auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.','auth/network-request-failed':'Connexion impossible. Vérifiez votre réseau.',
+ 'auth/operation-not-supported-in-this-environment':'Ouvrez le site depuis une adresse http(s) (hébergement ou localhost), pas depuis un fichier local.'})[c]||'Connexion impossible. Réessayez.';
+
+/* ===== Navigation ===== */
+let view='home',arg=null,F={cat:'all',q:'',sort:''},pq=1,tab='dash',OF='all';
+function go(v,a){view=v;arg=a??null;render();window.scrollTo(0,0)}
+function render(){
+  $('#cnt').textContent=cartCount();
+  ['home','shop','admin','cart'].forEach(n=>$('#n-'+n).classList.toggle('on',view===n||(n==='shop'&&view==='product')));
+  loading=false;
+  if(['home','shop','product','cart','checkout'].includes(view)&&!loaded){loading=true;return W('<p class="muted">Chargement de la boutique…</p>')}
+  if(['home','shop','product','cart','checkout'].includes(view)&&loadErr)return W('<h2>Boutique momentanément indisponible</h2><p class="muted" style="margin-top:8px">Le catalogue n’a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.</p>');
+  if(view==='product'&&!byId(arg))view='shop';
+  ({home,shop,product,cart:cartView,checkout,confirm:confirmView,admin})[view]();
+}
+
+/* ===== Données en temps réel : produits ===== */
+function pruneCart(){Object.keys(cart).forEach(id=>{const s=stockOf(id);if(!byId(id)||s<1)delete cart[id];else if(cart[id]>s)cart[id]=s});saveCart()}
+onSnapshot(collection(db,'produits'),snap=>{
+  P=snap.docs.map(d=>fromDoc(d.id,d.data())).sort((a,b)=>{const i=SEED.findIndex(p=>p.id===a.id),j=SEED.findIndex(p=>p.id===b.id);return (i<0?99:i)-(j<0?99:j)||a.name.localeCompare(b.name)});
+  loaded=true;loadErr=null;pruneCart();
+  if(loading)return render();
+  $('#cnt').textContent=cartCount();
+  if(view==='shop'&&$('#grid'))grid();
+  else if(view==='product'){const k=pq;render();pq=k;$('#pq')&&($('#pq').textContent=k)}
+  else if(view==='home'||view==='cart')render();
+  else if(view==='admin'&&!document.activeElement?.matches('#app input,#app select'))admin();
+},err=>{loaded=true;loadErr=err;render()});
+
+/* ===== Accueil ===== */
+const IC={
+ main:'<path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-2 7-6 7-3 0-4.5-1.5-6-4l-2-3a1.5 1.5 0 012.4-1.8L8 13"/>',
+ truck:'<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/>',
+ cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>'};
+function card(p){return `<article class="card">
+  <div data-prod="${p.id}">${ph(p.photo,p.name)}</div>
+  <div>${stBadge(p.stock)}</div>
+  <span class="cat-l">${catName(p.cat)}</span>
+  <h3>${esc(p.name)}</h3><span class="price">${mad(p.price)}</span>
+  <div class="sp"><button class="btn sm full" data-add="${p.id}" ${p.stock===0?'disabled':''}>${p.stock===0?'Épuisé':'Ajouter au panier'}</button></div></article>`}
+function home(){
+  const feat=FEATURED.map(byId).filter(Boolean);
+  app.innerHTML=`<section class="wrap hero"><div>
+    <h1>Des pièces faites main, choisies avec soin.</h1>
+    <p class="ar" lang="ar" dir="rtl" style="margin-top:14px;text-align:left">من يدينا، لقلوبكم</p>
+    <p class="tr">De nos mains, à vos cœurs</p>
+    <p class="lead">Céramique, vannerie et textiles marocains, envoyés chez vous avec soin.</p>
+    <div class="row"><button class="btn" data-go="shop">Découvrir la boutique</button><button class="btn ghost" data-scroll="demarche">Notre démarche</button></div></div>
+    ${ph(HERO_PHOTO,'Artisanat marocain',{eager:1})}</section>
+  <section class="band"><div class="wrap guar">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.main}</svg>Pièces faites main</div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.truck}</svg>Livraison partout au Maroc</div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.cash}</svg>Paiement à la livraison</div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.box}</svg>Emballage renforcé</div></div></section>
+  <section class="wrap sec"><h2 style="margin-bottom:28px">Trois savoir-faire</h2>
+   <div class="cats">${Object.entries(CATS).map(([k,c])=>`<button class="cat" data-cat="${k}">${ph(c.photo,c.n,{cls:'r34'})}<h3>${c.n}</h3><p class="small muted">${c.t}</p></button>`).join('')}</div></section>
+  ${feat.length?`<section class="wrap" style="padding-bottom:60px"><div class="head"><h2>Nos pièces du moment</h2><button class="link" data-go="shop">Voir tout le catalogue</button></div>
+   <div class="grid">${feat.map(card).join('')}</div></section>`:''}
+  <section class="band" id="demarche"><div class="wrap sec dem">${ph(DEMARCHE_PHOTO,'Savoir-faire artisanal')}
+   <div><h2>Notre démarche</h2><p class="muted" style="margin-top:10px;max-width:480px">Une petite sélection, pour que chaque pièce ait sa place chez vous.</p>
+   <ul><li><b>Des gestes transmis</b><span class="muted">Chaque pièce est façonnée à la main, sans production en série.</span></li>
+   <li><b>Des matières naturelles</b><span class="muted">Terre cuite, osier, palmier doum, coton et laine.</span></li>
+   <li><b>Un envoi soigné</b><span class="muted">Emballage renforcé pour la céramique et paiement à la livraison au Maroc.</span></li></ul></div></div></section>`;
+}
+
+/* ===== Boutique ===== */
+function shop(){
+  W(`<h2>Boutique</h2><p class="small muted" style="margin:4px 0 20px"><span id="count"></span></p>
+  <div class="chips" id="chips"></div>
+  <div class="ctrl"><input id="q" type="search" placeholder="Rechercher une pièce" aria-label="Rechercher" value="${esc(F.q)}">
+   <select id="sort" aria-label="Trier par prix"><option value="">Trier par prix</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
+  <div class="grid" id="grid"></div>`);
+  $('#sort').value=F.sort;
+  $('#q').oninput=e=>{F.q=e.target.value;grid()};
+  $('#sort').onchange=e=>{F.sort=e.target.value;grid()};
+  chips();grid();
+}
+function chips(){$('#chips').innerHTML=[['all','Tout']].concat(Object.entries(CATS).map(([k,c])=>[k,c.n])).map(([k,v])=>`<button class="chip${F.cat===k?' on':''}" data-cat="${k}" data-f="1">${v}</button>`).join('')}
+function grid(){
+  let l=P.filter(p=>(F.cat==='all'||p.cat===F.cat)&&p.name.toLowerCase().includes(F.q.trim().toLowerCase()));
+  if(F.sort)l.sort((a,b)=>F.sort==='asc'?a.price-b.price:b.price-a.price);
+  $('#count').textContent=l.length+' pièce'+(l.length>1?'s':'');
+  $('#grid').innerHTML=l.length?l.map(card).join(''):`<p class="muted">${P.length?'Aucune pièce ne correspond. Essayez un autre mot ou une autre catégorie.':'Le catalogue arrive bientôt. Revenez nous voir très vite.'}</p>`;
+}
+
+/* ===== Fiche produit ===== */
+function product(){
+  const p=byId(arg),s=p.stock,rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id);
+  W(`<nav class="crumb" aria-label="Fil d’Ariane"><button class="link" data-go="home">Accueil</button>›<button class="link" data-go="shop">Boutique</button>›<button class="link" data-cat="${p.cat}">${catName(p.cat)}</button>›<span>${esc(p.name)}</span></nav>
+  <div class="prod">${ph(p.photo,p.name,{eager:1})}<div>
+   <h1 style="margin:12px 0 8px;font-size:clamp(1.8rem,4vw,2.6rem)">${esc(p.name)}</h1>
+   <p class="price" style="font-size:1.6rem">${mad(p.price)}</p>
+   <div class="row" style="margin:10px 0 16px">${stBadge(s)}${p.cat==='ceramique'?'<span class="badge fr">Emballage renforcé</span>':''}</div>
+   <p>${esc(p.d)}</p>
+   <table><tr><td>Matière</td><td>${esc(p.mat)}</td></tr>${p.dim?`<tr><td>Dimensions</td><td>${esc(p.dim)}</td></tr>`:''}</table>
+   ${p.cat==='ceramique'?'<div class="frag"><b>Pièce fragile.</b> Elle est protégée par un emballage renforcé avant l’envoi.</div>':''}
+   <div class="row"><div class="qty"><button data-pq="-1" aria-label="Moins">−</button><span id="pq">1</span><button data-pq="1" aria-label="Plus">+</button></div>
+   <button class="btn" data-addq="${p.id}" ${s===0?'disabled':''}>${s===0?'Épuisé':'Ajouter au panier'}</button></div>
+  </div></div>
+  ${rel.length?`<h2 style="margin:56px 0 22px">Dans la même catégorie</h2><div class="grid">${rel.map(card).join('')}</div>`:''}`);
+  pq=1;
+}
+
+/* ===== Panier (conservé dans le navigateur) ===== */
+const steps=n=>`<ol class="steps">${['Panier','Coordonnées','Confirmation'].map((s,i)=>`<li class="${i+1===n?'on':i+1<n?'done':''}">${s}</li>`).join('')}</ol>`;
+const hasCer=()=>Object.keys(cart).some(i=>byId(i)?.cat==='ceramique');
+const summary=btn=>`<aside class="panel sum"><h3>Récapitulatif</h3>
+  ${Object.entries(cart).map(([id,q])=>`<div><span>${q} × ${esc(byId(id).name)}</span><span>${mad(byId(id).price*q)}</span></div>`).join('')}
+  <div style="margin-top:14px"><span>Sous-total</span><span>${mad(cartTotal())}</span></div>
+  <div><span>Livraison</span><span class="muted">À confirmer</span></div>
+  <div class="total"><span>Total</span><span>${mad(cartTotal())}</span></div>
+  ${hasCer()?'<p class="small muted" style="margin-top:12px">Les pièces en céramique partent en emballage renforcé.</p>':''}${btn||''}</aside>`;
+function cartView(){
+  const ids=Object.keys(cart);
+  if(!ids.length)return W(`${steps(1)}<h2>Votre panier</h2><p class="muted" style="margin:8px 0 20px">Il est vide pour le moment.</p><button class="btn" data-go="shop">Découvrir la boutique</button>`);
+  W(`${steps(1)}<h2 style="margin-bottom:20px">Votre panier</h2><div class="two"><div class="panel">${ids.map(id=>{const p=byId(id);return `<div class="line">${ph(p.photo,p.name,{cls:'sm'})}
+   <div><strong>${esc(p.name)}</strong><div class="small muted">${mad(p.price)}</div><button class="link small" data-rm="${id}">Retirer</button></div>
+   <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div></div>`}).join('')}
+   <p style="margin-top:16px"><button class="link" data-go="shop">← Continuer mes achats</button></p></div>
+   ${summary('<button class="btn full" style="margin-top:16px" data-go="checkout">Passer à la commande</button>')}</div>`);
+}
+
+/* ===== Commande : enregistrée dans Firestore, stock décrémenté dans la même transaction ===== */
+function checkout(){
+  if(!cartCount())return go('cart');
+  W(`${steps(2)}<h2 style="margin-bottom:20px">Vos coordonnées</h2><div class="two">
+  <form class="panel" id="frm" novalidate>
+   <div class="f2"><div><label for="nom">Nom complet</label><input id="nom" autocomplete="name"><div class="err" id="e-nom"></div></div>
+   <div><label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email"><div class="err" id="e-mail"></div></div></div>
+   <div class="f2"><div><label for="tel">Téléphone</label><input id="tel" type="tel" placeholder="06 12 34 56 78 ou +33 6 12 34 56 78" autocomplete="tel"><div class="err" id="e-tel"></div></div>
+   <div><label for="ville">Ville</label><input id="ville" autocomplete="address-level2"><div class="err" id="e-ville"></div></div></div>
+   <label for="adr">Adresse</label><input id="adr" autocomplete="street-address"><div class="err" id="e-adr"></div>
+   <label for="hotel">Hôtel ou riad (facultatif)</label><input id="hotel" placeholder="Nom de l’établissement">
+   <label>Mode de paiement</label>
+   <label class="radio"><input type="radio" name="pay" value="cod" checked><span>${PAY.cod}</span></label>
+   <label class="radio"><input type="radio" name="pay" value="vir"><span>${PAY.vir}<br><span class="small muted">Les coordonnées bancaires vous sont envoyées par e-mail après confirmation.</span></span></label>
+   <div class="err" id="e-form" role="alert" style="margin-top:12px"></div>
+   <br><div class="row"><button class="btn" id="sendbtn" type="submit">Confirmer la commande</button><button class="btn ghost" type="button" data-go="cart">Retour au panier</button></div></form>
+  ${summary()}</div>`);
+  $('#frm').onsubmit=submitOrder;
+}
+async function placeOrder(c,items,pay,o={}){
+  const d=o.date||new Date(),num='ITR-'+d.toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(10000+Math.random()*90000);
+  const refs=items.map(([id])=>doc(db,'produits',id));let order;
+  await runTransaction(db,async tx=>{
+    const snaps=await Promise.all(refs.map(r=>tx.get(r))),upd=[],articles=[];let total=0,fragile=false;
+    snaps.forEach((s,i)=>{
+      const q=items[i][1];
+      if(!s.exists())throw Object.assign(new Error('absent'),{code:'absent',name:items[i][0]});
+      const x=s.data();
+      if(o.statut!=='Annulée'){
+        if(x.stock<q){if(!o.force)throw Object.assign(new Error('stock'),{code:'stock',name:x.nom,left:x.stock});upd.push([refs[i],0])}
+        else upd.push([refs[i],x.stock-q]);
+      }
+      articles.push({id:s.id,nom:x.nom,prix:x.prix,quantite:q});total+=x.prix*q;if(x.categorie==='ceramique')fragile=true;
+    });
+    order={numero:num,date:d.toISOString(),client:{nom:c.nom,email:c.mail,telephone:c.tel},ville:c.ville,adresse:c.adr,hotel:c.hotel||'',articles,total,paiement:pay,statut:o.statut||'En attente',fragile};
+    if(o.demo)order.demo=true;
+    upd.forEach(([r,n])=>tx.update(r,{stock:n}));
+    tx.set(doc(db,'commandes',num),order);
+  });
+  return order;
+}
+async function submitOrder(e){
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim(),er={};
+  if(v('nom').length<2)er.nom='Indiquez votre nom.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail')))er.mail='Indiquez une adresse e-mail valide.';
+  const t=v('tel'),dg=t.replace(/\D/g,'');
+  if(!/^\+?[\d\s().-]+$/.test(t)||dg.length<8||dg.length>15)er.tel='Numéro invalide (8 à 15 chiffres, ex. 06 12 34 56 78 ou +33 6 12 34 56 78).';
+  if(!v('ville'))er.ville='Indiquez votre ville.';
+  if(v('adr').length<5)er.adr='Indiquez votre adresse.';
+  ['nom','mail','tel','ville','adr'].forEach(k=>$('#e-'+k).textContent=er[k]||'');
+  if(Object.keys(er).length){$('#'+Object.keys(er)[0]).focus();return}
+  const btn=$('#sendbtn');btn.disabled=true;btn.textContent='Enregistrement…';$('#e-form').textContent='';
+  try{
+    lastOrder=await placeOrder({nom:v('nom'),mail:v('mail'),tel:t,ville:v('ville'),adr:v('adr'),hotel:v('hotel')},Object.entries(cart),document.querySelector('input[name=pay]:checked').value);
+    cart={};saveCart();go('confirm');
+  }catch(err){
+    $('#e-form').textContent=fbErr(err)+(err.code==='stock'?' Modifiez votre panier puis réessayez.':'');
+    btn.disabled=false;btn.textContent='Confirmer la commande';
+  }
+}
+function confirmView(){
+  const o=lastOrder;if(!o)return go('home');
+  W(`${steps(3)}<div class="panel ok"><h1 style="font-size:2rem">Merci, ${esc(o.client.nom.split(' ')[0])}.</h1><p class="muted" style="margin:8px 0 18px">Votre commande est bien enregistrée.</p>
+   <p class="small muted">Numéro de commande</p><p class="num">${o.numero}</p>
+   <p style="margin-top:8px">Total : <strong>${mad(o.total)}</strong> · ${PAY[o.paiement]}</p>
+   <div class="next"><strong>Et maintenant ?</strong><p class="small" style="margin-top:6px">${o.paiement==='cod'?'Nous vous appelons pour confirmer la commande avant l’expédition. Vous réglez à la réception.':'Nous vous envoyons les coordonnées bancaires par e-mail à '+esc(o.client.email)+'. La commande est expédiée après réception du virement.'}
+   ${o.fragile?'<br>Votre céramique voyage en emballage renforcé.':''}<br>Le montant de la livraison vous est confirmé à ce moment-là.</p></div>
+   <button class="btn" data-go="shop">Retour à la boutique</button></div>`);
+}
+
+/* ===== Espace Gérant (Firebase Authentication) ===== */
+onAuthStateChanged(auth,u=>{
+  user=u;authReady=true;ordersErr=null;if(unsubO){unsubO();unsubO=null}orders=[];
+  if(isAdmin())unsubO=onSnapshot(query(collection(db,'commandes'),orderBy('date','desc')),
+    snap=>{orders=snap.docs.map(d=>d.data());if(view==='admin'&&!document.activeElement?.matches('#app input,#app select'))admin()},
+    err=>{ordersErr=err;if(view==='admin')admin()});
+  if(view==='admin')admin();
+});
+const OKST=o=>!['Annulée','Impayée','Retour (casse)'].includes(o.statut);
+function admin(){
+  if(!authReady)return W('<p class="muted">Chargement…</p>');
+  if(!user)return loginView();
+  if(!isAdmin())return W(`<div class="panel login"><h2 style="font-size:1.5rem">Accès réservé</h2><p class="muted" style="margin:8px 0 16px">Le compte ${esc(user.email)} n’a pas accès à l’Espace Gérant.</p><button class="btn" data-logout="1">Se déconnecter</button></div>`);
+  W(`<h2>Espace Gérant</h2>
+  <div class="who"><span class="small muted">Connectée : ${esc(user.email)}</span><button class="btn ghost sm" data-logout="1">Se déconnecter</button></div>
+  ${ordersErr?'<p class="notice" role="alert">Les commandes n’ont pas pu être chargées. Vérifiez les règles Firestore.</p>':''}
+  <div class="tabs" role="tablist">${[['dash','Tableau de bord'],['ord','Commandes'],['stk','Stock']].map(([k,n])=>`<button role="tab" class="${tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>
+  <div>${{dash:dash,ord:ordersTab,stk:stockTab}[tab]()}</div>`);
+}
+function loginView(){
+  W(`<div class="panel login"><h2 style="font-size:1.6rem">Espace Gérant</h2><p class="muted" style="margin:6px 0 4px">Connectez-vous pour gérer les commandes et le stock.</p>
+  <form id="lf" novalidate><label for="le">E-mail</label><input id="le" type="email" autocomplete="username"><label for="lp">Mot de passe</label><input id="lp" type="password" autocomplete="current-password">
+  <div class="err" id="e-login" role="alert" style="margin-top:10px"></div><button class="btn full" id="lbtn" type="submit" style="margin-top:8px">Se connecter</button></form></div>`);
+  $('#lf').onsubmit=async e=>{
+    e.preventDefault();const b=$('#lbtn');b.disabled=true;b.textContent='Connexion…';$('#e-login').textContent='';
+    try{await signInWithEmailAndPassword(auth,$('#le').value.trim(),$('#lp').value)}
+    catch(err){$('#e-login').textContent=authErr(err.code);b.disabled=false;b.textContent='Se connecter'}
+  };
+}
+const importBox=()=>`<div class="panel" style="margin-bottom:24px;text-align:center"><p class="muted" style="margin-bottom:12px">Le catalogue est vide dans Firestore.</p><button class="btn" data-import="1">Importer les 9 produits dans Firestore</button></div>`;
+const demoBox=()=>`<div class="panel" style="margin-bottom:24px;text-align:center"><p class="muted" style="margin-bottom:12px">Aucune commande pour l’instant. Les commandes passées sur la boutique apparaîtront ici.</p><button class="btn" data-demo="1">Créer des commandes de démonstration</button></div>`;
+function dash(){
+  const ok=orders.filter(OKST),ca=ok.reduce((a,o)=>a+o.total,0),moy=ok.length?Math.round(ca/ok.length):0,n=s=>orders.filter(o=>o.statut===s).length;
+  const den=n('Livrée')+n('Impayée')+n('Retour (casse)'),taux=den?Math.round(n('Livrée')/den*100)+' %':'—';
+  const K=[['Commandes',orders.length],['Chiffre d’affaires',mad(ca)],['Panier moyen',mad(moy)],['En attente',n('En attente')],['Livraison réussie',taux]];
+  const sold={};orders.filter(o=>o.statut!=='Annulée').forEach(o=>o.articles.forEach(i=>sold[i.id]=(sold[i.id]||0)+i.quantite));
+  const top=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,3),al=P.filter(p=>p.stock<LOW).sort((a,b)=>a.stock-b.stock);
+  const nm=id=>byId(id)?.name||id;
+  return `${P.length?'':importBox()}${orders.length?'':demoBox()}<div class="kpis">${K.map(k=>`<div class="kpi"><span class="small muted">${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
+  <div class="cols"><div class="panel"><h3 style="margin-bottom:10px">Alertes de stock</h3>${al.length?al.map(p=>`<div class="st ${p.stock===0?'out':'low'}"><div class="small"><strong>${esc(p.name)}</strong></div><div style="text-align:right"><b>${p.stock}</b><div class="alert">${p.stock===0?'Épuisé':'Stock bas'}</div></div></div>`).join(''):'<p class="muted small">Aucune alerte : tous les produits ont au moins '+LOW+' pièces.</p>'}</div>
+  <div class="panel"><h3 style="margin-bottom:10px">Top 3 des produits</h3>${top.length?top.map(([id,q],i)=>`<div class="st"><div class="small"><strong>${i+1}. ${esc(nm(id))}</strong></div><b>${q} vendu${q>1?'s':''}</b></div>`).join(''):'<p class="muted small">Aucune vente pour l’instant.</p>'}</div></div>`;
+}
+function ordersTab(){
+  const l=orders.filter(o=>OF==='all'||o.statut===OF);
+  return `${P.length?'':importBox()}${orders.length?'':demoBox()}<div class="chips">${['all',...STATUS].map(s=>`<button class="chip${OF===s?' on':''}" data-of="${s}">${s==='all'?'Toutes':s}</button>`).join('')}</div>
+  ${l.length?l.map(o=>`<div class="ord"><div class="hd"><div><strong>${esc(o.numero)}</strong>${o.demo?' <span class="badge">Démo</span>':''}<div class="small muted">${new Date(o.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</div></div>
+   <select data-st="${esc(o.numero)}" aria-label="Statut de ${esc(o.numero)}">${STATUS.map(s=>`<option${s===o.statut?' selected':''}>${s}</option>`).join('')}</select></div>
+   <p style="margin-top:8px"><strong>${esc(o.client.nom)}</strong> · ${esc(o.ville)}</p>
+   <p class="small muted">${esc(o.client.email)} · ${esc(o.client.telephone)}<br>${esc(o.adresse)}${o.hotel?' · '+esc(o.hotel):''}</p>
+   <p class="small" style="margin:8px 0">${o.articles.map(i=>`${i.quantite} × ${esc(i.nom)}`).join('<br>')}</p>
+   <div class="row"><strong>${mad(o.total)}</strong><span class="badge">${PAY[o.paiement]||''}</span>${o.fragile?'<span class="badge fr">Fragile – emballage renforcé</span>':''}</div></div>`).join(''):(orders.length?'<p class="muted">Aucune commande avec ce statut.</p>':'')}`;
+}
+function stockTab(){
+  if(!P.length)return importBox();
+  const base=p=>SEED.find(s=>s.id===p.id)?.stock??Math.max(p.stock,1);
+  return [...P].sort((a,b)=>a.stock-b.stock).map(p=>{const s=p.stock,c=s===0?'out':s<LOW?'low':'';
+   return `<div class="st ${c}"><div><strong class="small">${esc(p.name)}</strong><div class="bar2"><i style="width:${Math.min(100,s/base(p)*100)}%"></i></div>${c?`<div class="alert">${s===0?'Épuisé':'Stock bas'}</div>`:''}</div>
+   <div class="stk"><input type="number" min="0" step="1" id="sk-${p.id}" value="${s}" aria-label="Stock de ${esc(p.name)}"><button class="btn sm ghost" data-setstock="${p.id}">OK</button></div></div>`}).join('');
+}
+async function setStatus(num,s){
+  try{
+    await runTransaction(db,async tx=>{
+      const ref=doc(db,'commandes',num),snap=await tx.get(ref),o=snap.data(),was=o.statut==='Annulée';
+      const adj=s==='Annulée'&&!was?1:s!=='Annulée'&&was?-1:0;   // +1 : on remet en stock ; -1 : on re-décrémente
+      const prs=adj?await Promise.all(o.articles.map(a=>tx.get(doc(db,'produits',a.id)))):[];
+      prs.forEach((ps,i)=>{if(ps.exists())tx.update(ps.ref,{stock:Math.max(0,ps.data().stock+adj*o.articles[i].quantite)})});
+      tx.update(ref,{statut:s});
+    });
+    toast('Statut mis à jour');
+  }catch(e){toast(fbErr(e));admin()}
+}
+async function demoOrders(){
+  if(!P.length)return toast('Importez d’abord les 9 produits.');
+  const D=[[{nom:'Salma Benali',mail:'salma@example.com',tel:'06 12 34 56 78',ville:'Tétouan',adr:'12 rue Mohamed V',hotel:''},[['tajine',1],['bol',2]],'cod','Livrée',9],
+   [{nom:'Julien Martin',mail:'julien@example.com',tel:'+33 6 12 34 56 78',ville:'Marrakech',adr:'Derb Sidi Ahmed 5',hotel:'Riad Zitoun'},[['plaid',1]],'vir','Expédiée',6],
+   [{nom:'Amine Khalil',mail:'amine@example.com',tel:'07 61 23 45 67',ville:'Casablanca',adr:'45 bd Zerktouni',hotel:''},[['panier',1],['fouta',2]],'cod','En attente',0],
+   [{nom:'Laura Smith',mail:'laura@example.com',tel:'+44 7700 900123',ville:'Essaouira',adr:'Rue de la Skala 8',hotel:'Riad Mogador'},[['coussin',2],['vase',1]],'cod','Confirmée',2],
+   [{nom:'Youssef Idrissi',mail:'youssef@example.com',tel:'06 98 76 54 32',ville:'Rabat',adr:'3 avenue Hassan II',hotel:''},[['couffin',1]],'cod','Impayée',12],
+   [{nom:'Nadia Rami',mail:'nadia@example.com',tel:'06 55 44 33 22',ville:'Fès',adr:'27 rue Talaa Kebira',hotel:''},[['bol',2],['sets',1]],'cod','Retour (casse)',15],
+   [{nom:'Karim Tazi',mail:'karim@example.com',tel:'06 11 22 33 44',ville:'Tanger',adr:'9 rue de Fès',hotel:''},[['fouta',1]],'cod','Annulée',4]];
+  toast('Création des commandes de démonstration…');
+  try{for(const [c,i,p,s,d] of D)await placeOrder(c,i.filter(([id])=>byId(id)),p,{statut:s,date:new Date(Date.now()-d*864e5),demo:true,force:true})}
+  catch(e){toast(fbErr(e))}
+}
+async function importProducts(){
+  try{const b=writeBatch(db);SEED.forEach(p=>b.set(doc(db,'produits',p.id),toDoc(p)));await b.commit();toast('9 produits importés')}
+  catch(e){toast(fbErr(e))}
+}
+
+/* ===== Événements ===== */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-go],[data-cat],[data-prod],[data-add],[data-addq],[data-pq],[data-rm],[data-q],[data-tab],[data-of],[data-demo],[data-import],[data-setstock],[data-logout],[data-scroll]');if(!t)return;const d=t.dataset;
+  if(d.go)return go(d.go);
+  if(d.scroll)return $('#'+d.scroll).scrollIntoView({behavior:'smooth'});
+  if(d.cat){F.cat=d.cat;return d.f?(chips(),grid()):go('shop')}
+  if(d.prod)return go('product',d.prod);
+  if(d.add||d.addq){const id=d.add||d.addq,q=d.addq?pq:1,n=(cart[id]||0)+q;if(n>stockOf(id))return toast(`Il n’en reste que ${stockOf(id)} en stock`);cart[id]=n;saveCart();$('#cnt').textContent=cartCount();return toast('Ajouté au panier')}
+  if(d.pq){const s=stockOf(arg);pq=Math.max(1,Math.min(Math.max(1,s),pq+ +d.pq));return $('#pq').textContent=pq}
+  if(d.rm){delete cart[d.rm];saveCart();return render()}
+  if(d.q){const n=cart[d.q]+ +d.d;if(n<1)delete cart[d.q];else if(n>stockOf(d.q))return toast('Stock maximum atteint');else cart[d.q]=n;saveCart();return render()}
+  if(d.tab){tab=d.tab;return admin()}
+  if(d.of){OF=d.of;return admin()}
+  if(!isAdmin()&&(d.demo||d.import||d.setstock))return;
+  if(d.demo)return demoOrders();
+  if(d.import)return importProducts();
+  if(d.setstock){const n=Number($('#sk-'+d.setstock).value);if(!Number.isInteger(n)||n<0)return toast('Indiquez un nombre entier positif ou nul');
+    try{await updateDoc(doc(db,'produits',d.setstock),{stock:n});toast('Stock mis à jour')}catch(err){toast(fbErr(err))}return}
+  if(d.logout){try{await signOut(auth)}catch(err){toast('Déconnexion impossible')}}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.st&&isAdmin())setStatus(e.target.dataset.st,e.target.value)});
+render();
+</script>
+</body>
+</html>
