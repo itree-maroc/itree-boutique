@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ITREE – Artisanat marocain</title>
+<meta name="google-site-verification" content="0I3itVbibJSo0i4mYnBAd6A4iDPqfQBTZo28Awd9yI0" />
+<title>ITREE – Artisanat marocain fait main, livré partout au Maroc</title>
+<meta name="description" content="Boutique en ligne d’artisanat marocain : céramique, vannerie et textiles faits main. Livraison partout au Maroc, paiement à la livraison, emballage renforcé.">
+<meta property="og:site_name" content="ITREE">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ITREE – Artisanat marocain fait main, livré partout au Maroc">
+<meta property="og:description" content="Boutique en ligne d’artisanat marocain : céramique, vannerie et textiles faits main. Livraison partout au Maroc, paiement à la livraison, emballage renforcé.">
+<meta property="og:url" content="https://itree-boutique.pages.dev/">
+<meta property="og:image" content="https://images.pexels.com/photos/34529131/pexels-photo-34529131.jpeg?auto=compress&cs=tinysrgb&w=800">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
@@ -20,16 +29,17 @@ h1{font-size:clamp(2.2rem,5.2vw,3.6rem)}h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
 a{color:var(--olive)}button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}.pg{padding-top:32px;padding-bottom:72px}
+.pt{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:.8rem}.h3{font-size:1.1rem;margin-bottom:0}
 .muted{color:var(--muted)}.small{font-size:.86rem}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* Bandeau + en-tête */
 .top{background:var(--sage-l);color:var(--olive-d);text-align:center;font-size:.82rem;padding:7px 12px}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;color:var(--olive)}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;color:var(--olive);text-decoration:none}
 .logo svg{height:40px;width:auto}.logo span{font:500 1.35rem var(--serif);letter-spacing:.32em}
 nav{display:flex;gap:2px;align-items:center}
-nav button{background:none;border:0;padding:8px 13px;border-radius:99px;cursor:pointer;color:var(--text);font-weight:500;font-size:.95rem}
-nav button:hover{background:var(--sage-l)}nav button.on{color:var(--olive);background:var(--sage-l)}
+nav a{background:none;border:0;text-decoration:none;display:inline-block;padding:8px 13px;border-radius:99px;cursor:pointer;color:var(--text);font-weight:500;font-size:.95rem}
+nav a:hover{background:var(--sage-l)}nav a.on{color:var(--olive);background:var(--sage-l)}
 .cartbtn{display:inline-flex;align-items:center}.ci{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cartbtn b{background:var(--olive);color:#fff;border-radius:99px;padding:0 7px;font-size:.76rem;margin-left:5px}
 /* Boutons */
@@ -54,14 +64,14 @@ nav button:hover{background:var(--sage-l)}nav button.on{color:var(--olive);backg
 .guar svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.cat{background:none;border:0;cursor:pointer;text-align:center;padding:0}.cat h3{margin-top:14px;font-size:1.25rem}.cat:hover h3{color:var(--olive)}
+.cat{display:block;background:none;border:0;cursor:pointer;text-align:center;padding:0;color:inherit;text-decoration:none}.cat h3{margin-top:14px;font-size:1.25rem}.cat:hover h3{color:var(--olive)}
 .dem{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}.dem .ph{max-width:380px}
 .dem ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:18px}
 .dem li{padding-left:18px;border-left:2px solid var(--sage)}.dem li b{display:block;font:500 1.1rem var(--serif)}
 /* Cartes produits */
 .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.card .ph{cursor:pointer;margin-bottom:6px}.card h3{font-size:1.05rem;line-height:1.25}
+.card .ph{cursor:pointer;margin-bottom:6px}.card>a{display:block}.card h2,.card h3{font-size:1.05rem;line-height:1.25;margin-bottom:0}.card h2 a,.card h3 a{color:inherit;text-decoration:none}.card h2 a:hover,.card h3 a:hover{color:var(--olive)}
 .cat-l{font-size:.8rem;color:var(--muted)}.price{font-weight:600}
 .badge{display:inline-block;font-size:.76rem;border-radius:99px;padding:1px 11px;background:var(--sage-l);color:var(--olive-d)}
 .badge.low{background:#F6EADD;color:var(--caramel-d)}.badge.out{background:#ECEAE2;color:var(--muted)}.badge.fr{background:#F6EADD;color:var(--caramel-d)}
@@ -69,7 +79,7 @@ nav button:hover{background:var(--sage-l)}nav button.on{color:var(--olive);backg
 /* Boutique */
 .ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex:none}
+.chip{display:inline-block;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;cursor:pointer;white-space:nowrap;flex:none}
 .chip.on{background:var(--olive);color:#fff;border-color:var(--olive)}
 input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 .ctrl input{flex:1 1 220px;width:auto}.ctrl select{width:auto}
@@ -118,10 +128,10 @@ footer .ar{font-size:2rem;color:var(--bg)}footer p{opacity:.9}
 @media(max-width:860px){.hero,.dem,.prod,.two,.cols{grid-template-columns:1fr;gap:28px}.hero .ph,.dem .ph{margin:0 auto}.guar{grid-template-columns:1fr 1fr}.cats{gap:12px}.cat h3{font-size:1rem}}
 @media(max-width:640px){
  .top{font-size:.72rem}.logo span{font-size:1.05rem;letter-spacing:.25em}.logo svg{height:32px}.bar{min-height:58px}
- nav{gap:0;min-width:0}nav button{padding:7px 8px;font-size:.86rem}.hm{display:none}#n-home,.cw{display:none}.ci{display:block}.cartbtn b{margin-left:3px}
- .grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:8px;border-radius:14px}.card h3{font-size:.92rem}
+ nav{gap:0;min-width:0}nav a{padding:7px 8px;font-size:.86rem}.hm{display:none}#n-home,.cw{display:none}.ci{display:block}.cartbtn b{margin-left:3px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:8px;border-radius:14px}.card h2,.card h3{font-size:.92rem}
  .card .btn{padding:8px 10px;font-size:.86rem}.f2{grid-template-columns:1fr}.hero{padding-top:28px}.sec{padding:40px 0}.panel{padding:16px}}
-@media(max-width:360px){.wrap{padding:0 12px}.logo{gap:6px}.logo svg{height:28px}.logo span{font-size:.95rem;letter-spacing:.14em}nav button{padding:7px 6px;font-size:.82rem}}
+@media(max-width:360px){.wrap{padding:0 12px}.logo{gap:6px}.logo svg{height:28px}.logo span{font-size:.95rem;letter-spacing:.14em}nav a{padding:7px 6px;font-size:.82rem}}
 .login{max-width:420px;margin:0 auto}.who{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .stk{display:flex;gap:6px;align-items:center}.stk input{width:76px;padding:7px 8px}
 @media(max-width:640px){.st{flex-wrap:wrap}.stk{width:100%}.stk input{flex:1}}
@@ -130,19 +140,19 @@ footer .ar{font-size:2rem;color:var(--bg)}footer p{opacity:.9}
 <body>
 <div class="top">Livraison partout au Maroc · Paiement à la livraison · Emballage renforcé pour la céramique</div>
 <header><div class="wrap bar">
-  <button class="logo" data-go="home" aria-label="ITREE – Accueil">
+  <a class="logo" href="/" data-link aria-label="ITREE – Accueil">
     <!-- Logo : le « I » d'ITREE est le tronc, trois fines branches = les trois catégories -->
     <svg viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
       <path d="M22 50V18M22 34C22 28 14 26 9 18M22 28C22 20 22 14 22 6M22 34C22 28 30 26 35 18" stroke-width="1.6"/>
       <path d="M15 50h14M16 52h12" stroke-width="3.2"/>
       <circle cx="9" cy="17" r="1.6" fill="currentColor" stroke="none"/><circle cx="22" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="35" cy="17" r="1.6" fill="currentColor" stroke="none"/>
     </svg><span>ITREE</span>
-  </button>
+  </a>
   <nav>
-    <button data-go="home" id="n-home">Accueil</button>
-    <button data-go="shop" id="n-shop">Boutique</button>
-    <button data-go="admin" id="n-admin"><span class="hm">Espace </span>Gérant</button>
-    <button data-go="cart" class="cartbtn" id="n-cart" aria-label="Panier"><span class="cw">Panier</span><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg><b id="cnt">0</b></button>
+    <a href="/" data-link id="n-home">Accueil</a>
+    <a href="/boutique" data-link id="n-shop">Boutique</a>
+    <a href="/gerant" data-link id="n-admin"><span class="hm">Espace </span>Gérant</a>
+    <a href="/panier" data-link class="cartbtn" id="n-cart" aria-label="Panier"><span class="cw">Panier</span><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg><b id="cnt">0</b></a>
   </nav>
 </div></header>
 <main id="app"></main>
@@ -170,9 +180,9 @@ const PX=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?aut
 const HERO_PHOTO=PX(34529131),DEMARCHE_PHOTO=PX(6634551);
 
 /* ===== Catégories et produits de départ (importés dans Firestore depuis l'Espace Gérant) ===== */
-const CATS={ceramique:{n:'Céramique & poterie',photo:PX(35509025),t:'Terre cuite et émail, façonnés et peints à la main.'},
- vannerie:{n:'Vannerie & fibres naturelles',photo:PX(40046234),t:'Osier et palmier doum, tressés avec patience.'},
- textile:{n:'Textile & créations',photo:PX(14553403),t:'Broderie, tissage et laine pour la maison.'}};
+const CATS={ceramique:{n:'Céramique & poterie',alt:'Céramique et poterie marocaines faites main',photo:PX(35509025),t:'Terre cuite et émail, façonnés et peints à la main.'},
+ vannerie:{n:'Vannerie & fibres naturelles',alt:'Vannerie marocaine en osier et palmier doum',photo:PX(40046234),t:'Osier et palmier doum, tressés avec patience.'},
+ textile:{n:'Textile & créations',alt:'Textiles marocains tissés et brodés à la main',photo:PX(14553403),t:'Broderie, tissage et laine pour la maison.'}};
 const SEED=[
  {id:'tajine',cat:'ceramique',name:'Tajine décoratif en terre cuite peinte',price:220,stock:4,photo:PX(35201199),mat:'Terre cuite peinte',dim:'',d:'Tajine en terre cuite peint à la main, pour la table ou l’étagère.'},
  {id:'bol',cat:'ceramique',name:'Bol en céramique émaillée Ø 15 cm',price:90,stock:20,photo:PX(30666326),mat:'Céramique émaillée',dim:'Ø 15 cm',d:'Bol émaillé de 15 cm de diamètre, pour le petit-déjeuner ou la soupe.'},
@@ -207,6 +217,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const mad=n=>n.toLocaleString('fr-FR')+' MAD';
 const byId=id=>P.find(p=>p.id===id);
 const catName=c=>CATS[c]?.n||'';
+const altP=p=>`${p.name}, artisanat marocain fait main ITREE`;
 const W=h=>app.innerHTML=`<div class="wrap pg">${h}</div>`;
 const isAdmin=()=>!!(user&&user.uid===ADMIN_UID);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -222,15 +233,66 @@ const authErr=c=>({'auth/invalid-credential':'E-mail ou mot de passe incorrect.'
 
 /* ===== Navigation ===== */
 let view='home',arg=null,F={cat:'all',q:'',sort:''},pq=1,tab='dash',OF='all';
-function go(v,a){view=v;arg=a??null;render();window.scrollTo(0,0)}
+/* ----- Routeur : URL lisibles + historique du navigateur ----- */
+const urlOf=(v,a)=>({home:'/',shop:a&&a!=='all'?'/categorie/'+a:'/boutique',product:'/produit/'+a,cart:'/panier',checkout:'/commande',confirm:'/confirmation',admin:'/gerant'})[v]||'/';
+function parse(p){
+  try{p=decodeURIComponent(p)}catch(e){return['notfound']}
+  p=p.replace(/\/+$/,'')||'/';let m;
+  if(p==='/'||p==='/index.html')return['home'];
+  if(p==='/boutique')return['shop','all'];
+  if(m=p.match(/^\/categorie\/([\w-]+)$/))return CATS[m[1]]?['shop',m[1]]:['notfound'];
+  if(m=p.match(/^\/produit\/([\w-]+)$/))return['product',m[1]];
+  return({'/panier':['cart'],'/commande':['checkout'],'/confirmation':['confirm'],'/gerant':['admin']})[p]||['notfound'];
+}
+function route(path,o={}){
+  const [v,a]=parse(path),prev=view;
+  view=v;arg=v==='shop'||v==='notfound'?null:a??null;if(v==='shop')F.cat=a;
+  const url=v==='notfound'?path:urlOf(v,v==='shop'?F.cat:arg);
+  try{if(o.mode==='push'&&url!==location.pathname)history.pushState(null,'',url);else if(o.mode==='replace')history.replaceState(null,'',url)}catch(e){}
+  render();
+  if((o.mode==='push'||o.mode==='pop')&&!(prev==='shop'&&v==='shop'))window.scrollTo(0,0);
+}
+const go=(v,a,mode='push')=>route(urlOf(v,a),{mode});
+try{history.scrollRestoration='manual'}catch(e){}
+window.addEventListener('popstate',()=>route(location.pathname,{mode:'pop'}));
+
+/* ----- SEO : titre, description, canonique, Open Graph, robots, JSON-LD (mis à jour à chaque page) ----- */
+const SITE='https://itree-boutique.pages.dev';
+const SEO={"home": ["ITREE – Artisanat marocain fait main, livré partout au Maroc", "Boutique en ligne d’artisanat marocain : céramique, vannerie et textiles faits main. Livraison partout au Maroc, paiement à la livraison, emballage renforcé."], "shop": ["Boutique ITREE : poterie, vannerie et textile marocains", "Découvrez la boutique ITREE : tajine, bol, vase, panier en osier, couffin, coussin brodé et plaid tissé. Pièces faites main, livrées partout au Maroc."], "cat:ceramique": ["Céramique et poterie marocaine faite main | ITREE Maroc", "Tajine décoratif, bol émaillé et vase en terre cuite, façonnés et peints à la main. Emballage renforcé et livraison partout au Maroc avec ITREE."], "cat:vannerie": ["Vannerie marocaine : osier et palmier doum | ITREE Maroc", "Panier en osier tressé, couffin et sets de table en palmier doum, tressés à la main selon un savoir-faire marocain. Livraison partout au Maroc avec ITREE."], "cat:textile": ["Textile marocain fait main : coussin, fouta, plaid | ITREE", "Coussin brodé main, fouta en coton tissé et plaid en laine : des textiles marocains pour la maison. Paiement à la livraison partout au Maroc avec ITREE."], "p:tajine": ["Tajine décoratif en terre cuite peinte main | ITREE Maroc", "Tajine décoratif en terre cuite peint à la main, pour la table ou l’étagère. Artisanat marocain, emballage renforcé, livraison partout au Maroc avec ITREE."], "p:bol": ["Bol en céramique émaillée Ø 15 cm, fait main | ITREE Maroc", "Bol en céramique émaillée de 15 cm de diamètre, pour le petit-déjeuner ou la soupe. Artisanat marocain, emballage renforcé, livraison partout au Maroc."], "p:vase": ["Vase en terre cuite artisanal du Maroc, fait main | ITREE", "Vase en terre cuite au galbe simple, pour fleurs séchées ou branches. Pièce d’artisanat marocain, emballage renforcé, livraison partout au Maroc avec ITREE."], "p:panier": ["Panier en osier tressé à anses, artisanat marocain | ITREE", "Panier en osier tressé à deux anses, pour le marché ou le rangement. Vannerie marocaine faite main, paiement à la livraison partout au Maroc avec ITREE."], "p:couffin": ["Couffin en palmier doum, vannerie marocaine | ITREE Maroc", "Couffin traditionnel en palmier doum, léger et solide. Vannerie marocaine faite main, paiement à la livraison et livraison partout au Maroc avec ITREE."], "p:sets": ["Set de 4 sets de table en doum tressé | ITREE Maroc", "Quatre sets de table en palmier doum tressé à la main, pour une table naturelle. Vannerie marocaine, paiement à la livraison, livraison partout au Maroc."], "p:coussin": ["Coussin brodé main 40×40 cm, textile marocain | ITREE", "Coussin de 40×40 cm avec broderie réalisée à la main. Textile marocain pour le salon ou la chambre, paiement à la livraison partout au Maroc avec ITREE."], "p:fouta": ["Fouta en coton tissé, hammam, plage ou plaid | ITREE Maroc", "Fouta en coton tissé, pour le hammam, la plage ou comme plaid léger. Textile marocain, paiement à la livraison et livraison partout au Maroc avec ITREE."], "p:plaid": ["Plaid tissé en laine, textile artisanal marocain | ITREE", "Plaid en laine tissé, chaud et épais, pour le canapé ou le lit. Textile artisanal marocain, paiement à la livraison partout au Maroc avec ITREE."], "cart": ["Votre panier | ITREE – Artisanat marocain fait main en ligne", "Consultez les pièces d’artisanat marocain ajoutées à votre panier ITREE : céramique, vannerie et textile faits main, livrés partout au Maroc."], "checkout": ["Finaliser votre commande | ITREE – Artisanat marocain", "Renseignez vos coordonnées pour commander vos pièces d’artisanat marocain ITREE. Paiement à la livraison au Maroc ou virement bancaire, livraison partout."], "confirm": ["Commande enregistrée | ITREE – Artisanat marocain fait main", "Merci pour votre commande ITREE. Retrouvez votre numéro de commande et les prochaines étapes : confirmation par téléphone, expédition soignée au Maroc."], "admin": ["Espace Gérant | ITREE – Gestion des commandes et du stock", "Espace réservé à l’administratrice de la boutique ITREE pour suivre les commandes, mettre à jour les statuts et gérer le stock des produits artisanaux."], "notfound": ["Page introuvable | ITREE – Artisanat marocain fait main", "Cette page n’existe pas ou n’est plus disponible. Retrouvez toutes les pièces d’artisanat marocain ITREE : céramique, vannerie et textiles faits main."]};
+const abs=u=>{try{return new URL(u,SITE+'/').href}catch(e){return u}};
+function headEl(sel,make){let e=document.head.querySelector(sel);if(!e){e=make();document.head.appendChild(e)}return e}
+const setMeta=(attr,key,val)=>headEl(`meta[${attr}="${key}"]`,()=>{const m=document.createElement('meta');m.setAttribute(attr,key);return m}).setAttribute('content',val);
+function seo(){
+  const noindex=['cart','checkout','confirm','admin','notfound'].includes(view);
+  const p=view==='product'?(byId(arg)||SEED.find(x=>x.id===arg)):null;
+  const key=view==='shop'?(F.cat==='all'?'shop':'cat:'+F.cat):view==='product'?'p:'+arg:view;
+  const [t,d]=SEO[key]||(p?[`${p.name} | ITREE Maroc`,`${p.d} Livraison partout au Maroc avec ITREE.`]:SEO.notfound);
+  const path=view==='notfound'?location.pathname:urlOf(view,view==='shop'?F.cat:arg);
+  const img=p?p.photo:view==='shop'&&F.cat!=='all'?CATS[F.cat].photo:HERO_PHOTO;
+  document.title=t;setMeta('name','description',d);
+  headEl('link[rel=canonical]',()=>{const l=document.createElement('link');l.rel='canonical';return l}).href=SITE+path;
+  setMeta('name','robots',noindex?'noindex':'index, follow');
+  setMeta('property','og:title',t);setMeta('property','og:description',d);setMeta('property','og:url',SITE+path);
+  setMeta('property','og:image',abs(img));setMeta('property','og:type',p?'product':'website');
+  let ld=null;
+  if(view==='home')ld={'@context':'https://schema.org','@type':'Organization',name:'ITREE',url:SITE+'/',slogan:'De nos mains, à vos cœurs',image:abs(HERO_PHOTO),
+    description:SEO.home[1],areaServed:'MA'};
+  else if(view==='product'&&byId(arg)){const q=byId(arg);
+    ld={'@context':'https://schema.org','@type':'Product',name:q.name,description:q.d,image:[abs(q.photo)],sku:q.id,brand:{'@type':'Brand',name:'ITREE'},
+      offers:{'@type':'Offer',url:SITE+path,priceCurrency:'MAD',price:String(q.price),itemCondition:'https://schema.org/NewCondition',
+        availability:q.stock>0?'https://schema.org/InStock':'https://schema.org/OutOfStock'}}}
+  const el=document.getElementById('ld');
+  if(ld){(el||headEl('#ld',()=>{const s=document.createElement('script');s.type='application/ld+json';s.id='ld';return s})).textContent=JSON.stringify(ld)}else if(el)el.remove();
+}
 function render(){
   $('#cnt').textContent=cartCount();
   ['home','shop','admin','cart'].forEach(n=>$('#n-'+n).classList.toggle('on',view===n||(n==='shop'&&view==='product')));
   loading=false;
+  if(view==='product'&&loaded&&!loadErr&&!byId(arg))view='notfound';
+  seo();
   if(['home','shop','product','cart','checkout'].includes(view)&&!loaded){loading=true;return W('<p class="muted">Chargement de la boutique…</p>')}
-  if(['home','shop','product','cart','checkout'].includes(view)&&loadErr)return W('<h2>Boutique momentanément indisponible</h2><p class="muted" style="margin-top:8px">Le catalogue n’a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.</p>');
-  if(view==='product'&&!byId(arg))view='shop';
-  ({home,shop,product,cart:cartView,checkout,confirm:confirmView,admin})[view]();
+  if(['home','shop','product','cart','checkout'].includes(view)&&loadErr)return W('<h1 class="pt">Boutique momentanément indisponible</h1><p class="muted" style="margin-top:8px">Le catalogue n’a pas pu être chargé. Vérifiez votre connexion puis rechargez la page.</p>');
+  ({home,shop,product,cart:cartView,checkout,confirm:confirmView,admin,notfound})[view]();
 }
 
 /* ===== Données en temps réel : produits ===== */
@@ -252,11 +314,11 @@ const IC={
  truck:'<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/>',
  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>',
  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>'};
-function card(p){return `<article class="card">
-  <div data-prod="${p.id}">${ph(p.photo,p.name)}</div>
+function card(p,h=3){return `<article class="card">
+  <a href="/produit/${p.id}" data-link>${ph(p.photo,altP(p))}</a>
   <div>${stBadge(p.stock)}</div>
   <span class="cat-l">${catName(p.cat)}</span>
-  <h3>${esc(p.name)}</h3><span class="price">${mad(p.price)}</span>
+  <h${h}><a href="/produit/${p.id}" data-link>${esc(p.name)}</a></h${h}><span class="price">${mad(p.price)}</span>
   <div class="sp"><button class="btn sm full" data-add="${p.id}" ${p.stock===0?'disabled':''}>${p.stock===0?'Épuisé':'Ajouter au panier'}</button></div></article>`}
 function home(){
   const feat=FEATURED.map(byId).filter(Boolean);
@@ -265,27 +327,29 @@ function home(){
     <p class="ar" lang="ar" dir="rtl" style="margin-top:14px;text-align:left">من يدينا، لقلوبكم</p>
     <p class="tr">De nos mains, à vos cœurs</p>
     <p class="lead">Céramique, vannerie et textiles marocains, envoyés chez vous avec soin.</p>
-    <div class="row"><button class="btn" data-go="shop">Découvrir la boutique</button><button class="btn ghost" data-scroll="demarche">Notre démarche</button></div></div>
-    ${ph(HERO_PHOTO,'Artisanat marocain',{eager:1})}</section>
+    <div class="row"><a class="btn" href="/boutique" data-link>Découvrir la boutique</a><button class="btn ghost" data-scroll="demarche">Notre démarche</button></div></div>
+    ${ph(HERO_PHOTO,'Pièces d’artisanat marocain ITREE : poterie, vannerie et textile faits main',{eager:1})}</section>
   <section class="band"><div class="wrap guar">
     <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.main}</svg>Pièces faites main</div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.truck}</svg>Livraison partout au Maroc</div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.cash}</svg>Paiement à la livraison</div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true">${IC.box}</svg>Emballage renforcé</div></div></section>
   <section class="wrap sec"><h2 style="margin-bottom:28px">Trois savoir-faire</h2>
-   <div class="cats">${Object.entries(CATS).map(([k,c])=>`<button class="cat" data-cat="${k}">${ph(c.photo,c.n,{cls:'r34'})}<h3>${c.n}</h3><p class="small muted">${c.t}</p></button>`).join('')}</div></section>
-  ${feat.length?`<section class="wrap" style="padding-bottom:60px"><div class="head"><h2>Nos pièces du moment</h2><button class="link" data-go="shop">Voir tout le catalogue</button></div>
-   <div class="grid">${feat.map(card).join('')}</div></section>`:''}
-  <section class="band" id="demarche"><div class="wrap sec dem">${ph(DEMARCHE_PHOTO,'Savoir-faire artisanal')}
+   <div class="cats">${Object.entries(CATS).map(([k,c])=>`<a class="cat" href="/categorie/${k}" data-link>${ph(c.photo,c.alt,{cls:'r34'})}<h3>${c.n}</h3><p class="small muted">${c.t}</p></a>`).join('')}</div></section>
+  ${feat.length?`<section class="wrap" style="padding-bottom:60px"><div class="head"><h2>Nos pièces du moment</h2><a class="link" href="/boutique" data-link>Voir tout le catalogue</a></div>
+   <div class="grid">${feat.map(p=>card(p)).join('')}</div></section>`:''}
+  <section class="band" id="demarche"><div class="wrap sec dem">${ph(DEMARCHE_PHOTO,'Savoir-faire artisanal marocain derrière les créations ITREE')}
    <div><h2>Notre démarche</h2><p class="muted" style="margin-top:10px;max-width:480px">Une petite sélection, pour que chaque pièce ait sa place chez vous.</p>
    <ul><li><b>Des gestes transmis</b><span class="muted">Chaque pièce est façonnée à la main, sans production en série.</span></li>
    <li><b>Des matières naturelles</b><span class="muted">Terre cuite, osier, palmier doum, coton et laine.</span></li>
    <li><b>Un envoi soigné</b><span class="muted">Emballage renforcé pour la céramique et paiement à la livraison au Maroc.</span></li></ul></div></div></section>`;
 }
 
+function notfound(){W(`<h1 class="pt">Page introuvable</h1><p class="muted" style="margin:8px 0 20px">Cette page n’existe pas ou n’est plus disponible.</p><a class="btn" href="/boutique" data-link>Voir la boutique</a>`)}
+
 /* ===== Boutique ===== */
 function shop(){
-  W(`<h2>Boutique</h2><p class="small muted" style="margin:4px 0 20px"><span id="count"></span></p>
+  W(`<h1 class="pt">${F.cat==='all'?'Boutique':catName(F.cat)}</h1><p class="small muted" style="margin:4px 0 20px"><span id="count"></span></p>
   <div class="chips" id="chips"></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Rechercher une pièce" aria-label="Rechercher" value="${esc(F.q)}">
    <select id="sort" aria-label="Trier par prix"><option value="">Trier par prix</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
@@ -295,19 +359,19 @@ function shop(){
   $('#sort').onchange=e=>{F.sort=e.target.value;grid()};
   chips();grid();
 }
-function chips(){$('#chips').innerHTML=[['all','Tout']].concat(Object.entries(CATS).map(([k,c])=>[k,c.n])).map(([k,v])=>`<button class="chip${F.cat===k?' on':''}" data-cat="${k}" data-f="1">${v}</button>`).join('')}
+function chips(){$('#chips').innerHTML=[['all','Tout']].concat(Object.entries(CATS).map(([k,c])=>[k,c.n])).map(([k,v])=>`<a class="chip${F.cat===k?' on':''}" href="${k==='all'?'/boutique':'/categorie/'+k}" data-link>${v}</a>`).join('')}
 function grid(){
   let l=P.filter(p=>(F.cat==='all'||p.cat===F.cat)&&p.name.toLowerCase().includes(F.q.trim().toLowerCase()));
   if(F.sort)l.sort((a,b)=>F.sort==='asc'?a.price-b.price:b.price-a.price);
   $('#count').textContent=l.length+' pièce'+(l.length>1?'s':'');
-  $('#grid').innerHTML=l.length?l.map(card).join(''):`<p class="muted">${P.length?'Aucune pièce ne correspond. Essayez un autre mot ou une autre catégorie.':'Le catalogue arrive bientôt. Revenez nous voir très vite.'}</p>`;
+  $('#grid').innerHTML=l.length?l.map(p=>card(p,2)).join(''):`<p class="muted">${P.length?'Aucune pièce ne correspond. Essayez un autre mot ou une autre catégorie.':'Le catalogue arrive bientôt. Revenez nous voir très vite.'}</p>`;
 }
 
 /* ===== Fiche produit ===== */
 function product(){
   const p=byId(arg),s=p.stock,rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id);
-  W(`<nav class="crumb" aria-label="Fil d’Ariane"><button class="link" data-go="home">Accueil</button>›<button class="link" data-go="shop">Boutique</button>›<button class="link" data-cat="${p.cat}">${catName(p.cat)}</button>›<span>${esc(p.name)}</span></nav>
-  <div class="prod">${ph(p.photo,p.name,{eager:1})}<div>
+  W(`<nav class="crumb" aria-label="Fil d’Ariane"><a class="link" href="/" data-link>Accueil</a>›<a class="link" href="/boutique" data-link>Boutique</a>›<a class="link" href="/categorie/${p.cat}" data-link>${catName(p.cat)}</a>›<span>${esc(p.name)}</span></nav>
+  <div class="prod">${ph(p.photo,altP(p),{eager:1})}<div>
    <h1 style="margin:12px 0 8px;font-size:clamp(1.8rem,4vw,2.6rem)">${esc(p.name)}</h1>
    <p class="price" style="font-size:1.6rem">${mad(p.price)}</p>
    <div class="row" style="margin:10px 0 16px">${stBadge(s)}${p.cat==='ceramique'?'<span class="badge fr">Emballage renforcé</span>':''}</div>
@@ -317,14 +381,14 @@ function product(){
    <div class="row"><div class="qty"><button data-pq="-1" aria-label="Moins">−</button><span id="pq">1</span><button data-pq="1" aria-label="Plus">+</button></div>
    <button class="btn" data-addq="${p.id}" ${s===0?'disabled':''}>${s===0?'Épuisé':'Ajouter au panier'}</button></div>
   </div></div>
-  ${rel.length?`<h2 style="margin:56px 0 22px">Dans la même catégorie</h2><div class="grid">${rel.map(card).join('')}</div>`:''}`);
+  ${rel.length?`<h2 style="margin:56px 0 22px">Dans la même catégorie</h2><div class="grid">${rel.map(p=>card(p)).join('')}</div>`:''}`);
   pq=1;
 }
 
 /* ===== Panier (conservé dans le navigateur) ===== */
 const steps=n=>`<ol class="steps">${['Panier','Coordonnées','Confirmation'].map((s,i)=>`<li class="${i+1===n?'on':i+1<n?'done':''}">${s}</li>`).join('')}</ol>`;
 const hasCer=()=>Object.keys(cart).some(i=>byId(i)?.cat==='ceramique');
-const summary=btn=>`<aside class="panel sum"><h3>Récapitulatif</h3>
+const summary=btn=>`<aside class="panel sum"><h2 class="h3">Récapitulatif</h2>
   ${Object.entries(cart).map(([id,q])=>`<div><span>${q} × ${esc(byId(id).name)}</span><span>${mad(byId(id).price*q)}</span></div>`).join('')}
   <div style="margin-top:14px"><span>Sous-total</span><span>${mad(cartTotal())}</span></div>
   <div><span>Livraison</span><span class="muted">À confirmer</span></div>
@@ -332,8 +396,8 @@ const summary=btn=>`<aside class="panel sum"><h3>Récapitulatif</h3>
   ${hasCer()?'<p class="small muted" style="margin-top:12px">Les pièces en céramique partent en emballage renforcé.</p>':''}${btn||''}</aside>`;
 function cartView(){
   const ids=Object.keys(cart);
-  if(!ids.length)return W(`${steps(1)}<h2>Votre panier</h2><p class="muted" style="margin:8px 0 20px">Il est vide pour le moment.</p><button class="btn" data-go="shop">Découvrir la boutique</button>`);
-  W(`${steps(1)}<h2 style="margin-bottom:20px">Votre panier</h2><div class="two"><div class="panel">${ids.map(id=>{const p=byId(id);return `<div class="line">${ph(p.photo,p.name,{cls:'sm'})}
+  if(!ids.length)return W(`${steps(1)}<h1 class="pt">Votre panier</h1><p class="muted" style="margin:8px 0 20px">Il est vide pour le moment.</p><a class="btn" href="/boutique" data-link>Découvrir la boutique</a>`);
+  W(`${steps(1)}<h1 class="pt" style="margin-bottom:20px">Votre panier</h1><div class="two"><div class="panel">${ids.map(id=>{const p=byId(id);return `<div class="line">${ph(p.photo,altP(p),{cls:'sm'})}
    <div><strong>${esc(p.name)}</strong><div class="small muted">${mad(p.price)}</div><button class="link small" data-rm="${id}">Retirer</button></div>
    <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Moins">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="Plus">+</button></div></div>`}).join('')}
    <p style="margin-top:16px"><button class="link" data-go="shop">← Continuer mes achats</button></p></div>
@@ -342,8 +406,8 @@ function cartView(){
 
 /* ===== Commande : enregistrée dans Firestore, stock décrémenté dans la même transaction ===== */
 function checkout(){
-  if(!cartCount())return go('cart');
-  W(`${steps(2)}<h2 style="margin-bottom:20px">Vos coordonnées</h2><div class="two">
+  if(!cartCount())return go('cart',null,'replace');
+  W(`${steps(2)}<h1 class="pt" style="margin-bottom:20px">Vos coordonnées</h1><div class="two">
   <form class="panel" id="frm" novalidate>
    <div class="f2"><div><label for="nom">Nom complet</label><input id="nom" autocomplete="name"><div class="err" id="e-nom"></div></div>
    <div><label for="mail">E-mail</label><input id="mail" type="email" autocomplete="email"><div class="err" id="e-mail"></div></div></div>
@@ -402,7 +466,7 @@ async function submitOrder(e){
   }
 }
 function confirmView(){
-  const o=lastOrder;if(!o)return go('home');
+  const o=lastOrder;if(!o)return go('home',null,'replace');
   W(`${steps(3)}<div class="panel ok"><h1 style="font-size:2rem">Merci, ${esc(o.client.nom.split(' ')[0])}.</h1><p class="muted" style="margin:8px 0 18px">Votre commande est bien enregistrée.</p>
    <p class="small muted">Numéro de commande</p><p class="num">${o.numero}</p>
    <p style="margin-top:8px">Total : <strong>${mad(o.total)}</strong> · ${PAY[o.paiement]}</p>
@@ -423,15 +487,15 @@ const OKST=o=>!['Annulée','Impayée','Retour (casse)'].includes(o.statut);
 function admin(){
   if(!authReady)return W('<p class="muted">Chargement…</p>');
   if(!user)return loginView();
-  if(!isAdmin())return W(`<div class="panel login"><h2 style="font-size:1.5rem">Accès réservé</h2><p class="muted" style="margin:8px 0 16px">Le compte ${esc(user.email)} n’a pas accès à l’Espace Gérant.</p><button class="btn" data-logout="1">Se déconnecter</button></div>`);
-  W(`<h2>Espace Gérant</h2>
+  if(!isAdmin())return W(`<div class="panel login"><h1 class="pt" style="font-size:1.5rem">Accès réservé</h1><p class="muted" style="margin:8px 0 16px">Le compte ${esc(user.email)} n’a pas accès à l’Espace Gérant.</p><button class="btn" data-logout="1">Se déconnecter</button></div>`);
+  W(`<h1 class="pt">Espace Gérant</h1>
   <div class="who"><span class="small muted">Connectée : ${esc(user.email)}</span><button class="btn ghost sm" data-logout="1">Se déconnecter</button></div>
   ${ordersErr?'<p class="notice" role="alert">Les commandes n’ont pas pu être chargées. Vérifiez les règles Firestore.</p>':''}
   <div class="tabs" role="tablist">${[['dash','Tableau de bord'],['ord','Commandes'],['stk','Stock']].map(([k,n])=>`<button role="tab" class="${tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>
   <div>${{dash:dash,ord:ordersTab,stk:stockTab}[tab]()}</div>`);
 }
 function loginView(){
-  W(`<div class="panel login"><h2 style="font-size:1.6rem">Espace Gérant</h2><p class="muted" style="margin:6px 0 4px">Connectez-vous pour gérer les commandes et le stock.</p>
+  W(`<div class="panel login"><h1 class="pt" style="font-size:1.6rem">Espace Gérant</h1><p class="muted" style="margin:6px 0 4px">Connectez-vous pour gérer les commandes et le stock.</p>
   <form id="lf" novalidate><label for="le">E-mail</label><input id="le" type="email" autocomplete="username"><label for="lp">Mot de passe</label><input id="lp" type="password" autocomplete="current-password">
   <div class="err" id="e-login" role="alert" style="margin-top:10px"></div><button class="btn full" id="lbtn" type="submit" style="margin-top:8px">Se connecter</button></form></div>`);
   $('#lf').onsubmit=async e=>{
@@ -450,8 +514,8 @@ function dash(){
   const top=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,3),al=P.filter(p=>p.stock<LOW).sort((a,b)=>a.stock-b.stock);
   const nm=id=>byId(id)?.name||id;
   return `${P.length?'':importBox()}${orders.length?'':demoBox()}<div class="kpis">${K.map(k=>`<div class="kpi"><span class="small muted">${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
-  <div class="cols"><div class="panel"><h3 style="margin-bottom:10px">Alertes de stock</h3>${al.length?al.map(p=>`<div class="st ${p.stock===0?'out':'low'}"><div class="small"><strong>${esc(p.name)}</strong></div><div style="text-align:right"><b>${p.stock}</b><div class="alert">${p.stock===0?'Épuisé':'Stock bas'}</div></div></div>`).join(''):'<p class="muted small">Aucune alerte : tous les produits ont au moins '+LOW+' pièces.</p>'}</div>
-  <div class="panel"><h3 style="margin-bottom:10px">Top 3 des produits</h3>${top.length?top.map(([id,q],i)=>`<div class="st"><div class="small"><strong>${i+1}. ${esc(nm(id))}</strong></div><b>${q} vendu${q>1?'s':''}</b></div>`).join(''):'<p class="muted small">Aucune vente pour l’instant.</p>'}</div></div>`;
+  <div class="cols"><div class="panel"><h2 class="h3" style="margin-bottom:10px">Alertes de stock</h2>${al.length?al.map(p=>`<div class="st ${p.stock===0?'out':'low'}"><div class="small"><strong>${esc(p.name)}</strong></div><div style="text-align:right"><b>${p.stock}</b><div class="alert">${p.stock===0?'Épuisé':'Stock bas'}</div></div></div>`).join(''):'<p class="muted small">Aucune alerte : tous les produits ont au moins '+LOW+' pièces.</p>'}</div>
+  <div class="panel"><h2 class="h3" style="margin-bottom:10px">Top 3 des produits</h2>${top.length?top.map(([id,q],i)=>`<div class="st"><div class="small"><strong>${i+1}. ${esc(nm(id))}</strong></div><b>${q} vendu${q>1?'s':''}</b></div>`).join(''):'<p class="muted small">Aucune vente pour l’instant.</p>'}</div></div>`;
 }
 function ordersTab(){
   const l=orders.filter(o=>OF==='all'||o.statut===OF);
@@ -502,11 +566,11 @@ async function importProducts(){
 
 /* ===== Événements ===== */
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-go],[data-cat],[data-prod],[data-add],[data-addq],[data-pq],[data-rm],[data-q],[data-tab],[data-of],[data-demo],[data-import],[data-setstock],[data-logout],[data-scroll]');if(!t)return;const d=t.dataset;
+  const a=e.target.closest('a[data-link]');
+  if(a&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();return route(a.getAttribute('href'),{mode:'push'})}
+  const t=e.target.closest('[data-go],[data-add],[data-addq],[data-pq],[data-rm],[data-q],[data-tab],[data-of],[data-demo],[data-import],[data-setstock],[data-logout],[data-scroll]');if(!t)return;const d=t.dataset;
   if(d.go)return go(d.go);
   if(d.scroll)return $('#'+d.scroll).scrollIntoView({behavior:'smooth'});
-  if(d.cat){F.cat=d.cat;return d.f?(chips(),grid()):go('shop')}
-  if(d.prod)return go('product',d.prod);
   if(d.add||d.addq){const id=d.add||d.addq,q=d.addq?pq:1,n=(cart[id]||0)+q;if(n>stockOf(id))return toast(`Il n’en reste que ${stockOf(id)} en stock`);cart[id]=n;saveCart();$('#cnt').textContent=cartCount();return toast('Ajouté au panier')}
   if(d.pq){const s=stockOf(arg);pq=Math.max(1,Math.min(Math.max(1,s),pq+ +d.pq));return $('#pq').textContent=pq}
   if(d.rm){delete cart[d.rm];saveCart();return render()}
@@ -521,7 +585,7 @@ document.addEventListener('click',async e=>{
   if(d.logout){try{await signOut(auth)}catch(err){toast('Déconnexion impossible')}}
 });
 document.addEventListener('change',e=>{if(e.target.dataset.st&&isAdmin())setStatus(e.target.dataset.st,e.target.value)});
-render();
+route(location.pathname,{mode:'none'});
 </script>
 </body>
 </html>
