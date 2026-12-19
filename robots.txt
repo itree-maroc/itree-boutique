@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /panier
+Disallow: /commande
+Disallow: /confirmation
+Disallow: /gerant
+
+Sitemap: https://itree-boutique.pages.dev/sitemap.xml
